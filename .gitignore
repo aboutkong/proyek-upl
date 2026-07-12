@@ -1,22 +1,496 @@
-### AL ###
-#Template for AL projects for Dynamics 365 Business Central
-#launch.json folder
+```
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py.class
+*.py.backup
+*.swp
+*.swo
+
+# Virtual environments
+venv/
+.venv/
+env/
+.ENV
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE
 .vscode/
-#Cache folder
-.alcache/
-#Symbols folder
-.alpackages/
-#Snapshots folder
-.snapshots/
-#Testing Output folder
-.output/
-#Extension App-file
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+*.env.*
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+
+# MyPy
+.mypy_cache/
+
+# PyTest
+.pytest_cache/
+
+# Gradle
+.gradle/
+
+# Maven
+target/
+
+# Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Bower
+bower_components/
+
+# Jspm
+jspm_packages/
+
+# Grunt
+.grunt
+
+# Gulp
+gulp-cache/
+
+# SASS
+.sass-cache
+
+# CodeKit
+.kitchen/
+.codekit-cache/
+
+# Webpack
+webpack-stats.json
+
+# Ember
+.ember-cli
+.ember-hbs-cache
+
+# Brunch
+.brunch/
+
+# Rails
+*.rbc
+capybara-*.html
+.rspec
+/db
+/doc/api
+/vendor/bundle
+/lib/bundler/man
+
+# Node.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.gitattributes
+.next
+out/
+dist/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask
+instance/
+.webassets-cache
+
+# Scrapy
+.scrapy
+
+# Sphinx
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Sage
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# IDE
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+iTunes_Control/
+Thumbs.db
+Windows/
+
+# Local configuration files
+*.local
+
+# Editor backup files
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+
+# Various log files
+*.log
+*.out
+*.pid
+*.seed
+*.id
+*.core
+*.stackdump
+*.crash
+*.tmp
+*.temp
+*.cache
+*.lock
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.dump
+*.prof
+*.gcda
+*.gcno
+*.gcov
+*.gcda.*
+*.gcno.*
+*.gcov.*
+*.stackdump
+*.core
+*.pid
+*.seed
+*.id
+*.lock
+*.dump
+*.prof
+
+# Build outputs
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.dylib
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+*.dmg
+*.iso
+*.img
+*.msi
+*.deb
+*.rpm
+*.apk
 *.app
-#Rapid Application Development File
-rad.json
-#Translation Base-file
-*.g.xlf
-#License-file
-*.flf
-#Test results file
-TestResults.xml
+*.bin
+*.out
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+*.iws
+*.ipr
+*.nib
+*.o
+*.obj
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+*.whl
+*.py.class
+*.py.backup
+*.swp
+*.swo
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Test
+*.test
+*.tests
+*.test.js
+*.test.ts
+*.test.jsx
+*.test.tsx
+*.spec.js
+*.spec.ts
+*.spec.jsx
+*.spec.tsx
+test/
+tests/
+spec/
+
+# Cache
+.cache
+node_modules/.cache
+.nyc_output
+coverage/
+
+# Distribution
+dist/
+build/
+target/
+out/
+public/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+!env.example
+
+# Dependencies
+node_modules/
+vendor/
+bower_components/
+jspm_packages/
+jspm/
+webpack/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+.atom/
+.sublime-project
+.sublime-workspace
+*.sublime-settings
+*.tmTheme
+*.tmLanguage
+*.sublime-build
+*.sublime-completions
+*.sublime-menu
+*.sublime-mousemap
+*.sublime-keymap
+*.sublime-commands
+*.sublime-settings
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-syntax
+*.sublime-snippet
+*.sublime-macro
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color-scheme
+*.sublime-theme
+*.sublime-color......
+```

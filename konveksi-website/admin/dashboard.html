@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Konveksi Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin-dashboard">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <h1>🎛️ Admin Dashboard</h1>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <span id="adminUsername" style="color: #6b7280;"></span>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <div class="dashboard-grid">
+            
+            <!-- Contact Information Card -->
+            <div class="admin-card">
+                <h3>📞 Informasi Kontak</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="whatsapp">Nomor WhatsApp</label>
+                        <input type="text" id="whatsapp" name="whatsapp" value="+62 812-3456-7890" placeholder="Contoh: +62 812-3456-7890">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Bisnis</label>
+                        <input type="email" id="email" name="email" value="info@konveksipro.com" placeholder="Contoh: info@konveksipro.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Alamat Workshop</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Alamat lengkap workshop">Jl. Konveksi No. 123&#10;[Nama Kota], Indonesia</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="mapsLink">Link Google Maps</label>
+                        <input type="url" id="mapsLink" name="mapsLink" value="https://maps.google.com" placeholder="URL Google Maps">
+                    </div>
+                    <button type="submit" class="save-btn">💾 Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <!-- Product Information Card -->
+            <div class="admin-card">
+                <h3>👕 Detail Produk</h3>
+                <form id="productForm">
+                    <div class="form-group">
+                        <label for="moqValue">MOQ (Minimum Order Quantity)</label>
+                        <input type="number" id="moqValue" name="moqValue" value="24" placeholder="Minimal order per desain">
+                    </div>
+                    <div class="form-group">
+                        <label for="kaosDesc">Deskripsi Kaos & Polo Shirt</label>
+                        <textarea id="kaosDesc" name="kaosDesc" rows="4">Menggunakan bahan Cotton Combed 24s/30s asli yang adem dan menyerap keringat. Dikombinasikan dengan sablon Plastisol atau DTF high-grade yang tidak mudah retak.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="kemejaDesc">Deskripsi Kemeja Kerja & PDL</label>
+                        <textarea id="kemejaDesc" name="kemejaDesc" rows="4">Pilihan bahan American Drill, Japan Drill, atau Ripstop yang kokoh namun tetap nyaman dipakai seharian di lapangan maupun ruangan.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jaketDesc">Deskripsi Jaket & Hoodie</label>
+                        <textarea id="jaketDesc" name="jaketDesc" rows="4">Bahan fleece, taslan, bervariasi jenis sablon/bordir. Tersedia berbagai model dari casual hingga formal untuk melengkapi kebutuhan apparel Anda.</textarea>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <!-- Hero Section Card -->
+            <div class="admin-card">
+                <h3>🏠 Hero Section</h3>
+                <form id="heroForm">
+                    <div class="form-group">
+                        <label for="cityName">Nama Kota</label>
+                        <input type="text" id="cityName" name="cityName" value="[Nama Kota]" placeholder="Nama kota lokasi bisnis">
+                    </div>
+                    <div class="form-group">
+                        <label for="heroHeadline">Headline</label>
+                        <textarea id="heroHeadline" name="heroHeadline" rows="3">Vendor Konveksi Pakaian Terpercaya di [Nama Kota] – Garansi Rapi & Tepat Waktu</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="heroSubheadline">Sub-headline</label>
+                        <textarea id="heroSubheadline" name="heroSubheadline" rows="3">Kami memproduksi kaos, kemeja karsa, jaket, dan seragam instansi dengan material premium dan standar jahitan distro. Siap kirim ke seluruh Indonesia.</textarea>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <!-- Upload Images Card -->
+            <div class="admin-card">
+                <h3>📸 Upload Foto Portofolio</h3>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="portfolioImage">Foto Portofolio Baru</label>
+                        <div class="file-upload" onclick="document.getElementById('portfolioImage').click()">
+                            <p>📁 Klik untuk upload foto</p>
+                            <p style="font-size: 12px; color: #6b7280; margin-top: 10px;">Format: JPG, PNG (Max 5MB)</p>
+                        </div>
+                        <input type="file" id="portfolioImage" name="portfolioImage" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolioTitle">Judul Proyek</label>
+                        <input type="text" id="portfolioTitle" name="portfolioTitle" placeholder="Contoh: Seragam Kampus Universitas A">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolioDesc">Deskripsi Proyek</label>
+                        <input type="text" id="portfolioDesc" name="portfolioDesc" placeholder="Contoh: 500 pcs Kemeja PDL - Japan Drill">
+                    </div>
+                    <button type="submit" class="save-btn">💾 Upload & Simpan</button>
+                </form>
+            </div>
+
+            <!-- Feature Cards Card -->
+            <div class="admin-card">
+                <h3>⭐ Keunggulan (Why Choose Us)</h3>
+                <form id="featuresForm">
+                    <div class="form-group">
+                        <label for="feature1Title">Keunggulan 1 - Judul</label>
+                        <input type="text" id="feature1Title" name="feature1Title" value="Kualitas Terjaga">
+                    </div>
+                    <div class="form-group">
+                        <label for="feature1Desc">Keunggulan 1 - Deskripsi</label>
+                        <textarea id="feature1Desc" name="feature1Desc" rows="3">QC ketat dari potong bahan, sablon, bordir, sampai finishing. Kami memastikan setiap produk memenuhi standar kualitas tertinggi sebelum dikirim ke Anda.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature2Title">Keunggulan 2 - Judul</label>
+                        <input type="text" id="feature2Title" name="feature2Title" value="Tepat Waktu">
+                    </div>
+                    <div class="form-group">
+                        <label for="feature2Desc">Keunggulan 2 - Deskripsi</label>
+                        <textarea id="feature2Desc" name="feature2Desc" rows="3">Ada kompensasi jika produksi telat dari deadline yang disepakati. Kami menghargai waktu Anda dan berkomitmen untuk menyelesaikan pesanan tepat waktu.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feature3Title">Keunggulan 3 - Judul</label>
+                        <input type="text" id="feature3Title" name="feature3Title" value="Custom Bebas">
+                    </div>
+                    <div class="form-group">
+                        <label for="feature3Desc">Keunggulan 3 - Deskripsi</label>
+                        <textarea id="feature3Desc" name="feature3Desc" rows="3">Belum punya desain? Tim desainer kami siap bantu visualisasikan ide Anda. Dari konsep hingga realisasi, kami dampingi prosesnya.</textarea>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <!-- How to Order Card -->
+            <div class="admin-card">
+                <h3>📋 Cara Order (Steps)</h3>
+                <form id="stepsForm">
+                    <div class="form-group">
+                        <label for="step1">Langkah 1</label>
+                        <textarea id="step1" name="step1" rows="2">Kirim konsep desain atau ide baju lo ke tim CS kami melalui WhatsApp. Kami akan bantu diskusikan detail mulai dari bahan, model, hingga estimasi biaya.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="step2">Langkah 2</label>
+                        <textarea id="step2" name="step2" rows="2">Kami hitungkan estimasi biaya terbaik. Produksi dimulai setelah DP 50% masuk. Transparan tanpa biaya tersembunyi.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="step3">Langkah 3</label>
+                        <textarea id="step3" name="step3" rows="2">Proses potong, jahit, sablon/bordir dilakukan oleh tim berpengalaman. Kami kirimkan update berkala agar Anda tahu progress pesanan.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="step4">Langkah 4</label>
+                        <textarea id="step4" name="step4" rows="2">Setelah lolos Quality Control, lakukan pelunasan, dan pesanan siap dikirim ke alamat Anda. Garansi kepuasan!</textarea>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Simpan Perubahan</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        if (localStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Display admin username
+        const username = localStorage.getItem('adminUsername');
+        if (username) {
+            document.getElementById('adminUsername').textContent = `Halo, ${username}`;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                localStorage.removeItem('isAdminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Handle file selection
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const fileName = file.name;
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                
+                alert(`✅ File terpilih: ${fileName}\nUkuran: ${fileSize} MB`);
+                
+                // In production, you would upload this to a server
+                // For demo, we just show the file info
+            }
+        }
+
+        // Form submission handlers (demo - in production, send to server)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveData('contact', {
+                whatsapp: document.getElementById('whatsapp').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                mapsLink: document.getElementById('mapsLink').value
+            });
+        });
+
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveData('products', {
+                moq: document.getElementById('moqValue').value,
+                kaosDesc: document.getElementById('kaosDesc').value,
+                kemejaDesc: document.getElementById('kemejaDesc').value,
+                jaketDesc: document.getElementById('jaketDesc').value
+            });
+        });
+
+        document.getElementById('heroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveData('hero', {
+                cityName: document.getElementById('cityName').value,
+                headline: document.getElementById('heroHeadline').value,
+                subheadline: document.getElementById('heroSubheadline').value
+            });
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('portfolioTitle').value;
+            const desc = document.getElementById('portfolioDesc').value;
+            
+            if (!title || !desc) {
+                alert('⚠️ Mohon isi judul dan deskripsi proyek');
+                return;
+            }
+            
+            alert(`✅ Portofolio baru ditambahkan!\nJudul: ${title}\nDeskripsi: ${desc}\n\n(Catatan: Dalam implementasi nyata, foto akan diupload ke server)`);
+            
+            // Reset form
+            document.getElementById('portfolioTitle').value = '';
+            document.getElementById('portfolioDesc').value = '';
+            document.getElementById('portfolioImage').value = '';
+        });
+
+        document.getElementById('featuresForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveData('features', {
+                feature1: {
+                    title: document.getElementById('feature1Title').value,
+                    desc: document.getElementById('feature1Desc').value
+                },
+                feature2: {
+                    title: document.getElementById('feature2Title').value,
+                    desc: document.getElementById('feature2Desc').value
+                },
+                feature3: {
+                    title: document.getElementById('feature3Title').value,
+                    desc: document.getElementById('feature3Desc').value
+                }
+            });
+        });
+
+        document.getElementById('stepsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveData('steps', {
+                step1: document.getElementById('step1').value,
+                step2: document.getElementById('step2').value,
+                step3: document.getElementById('step3').value,
+                step4: document.getElementById('step4').value
+            });
+        });
+
+        // Generic save function (demo - stores in localStorage)
+        function saveData(category, data) {
+            // In production, send this to your backend API
+            localStorage.setItem(`admin_${category}`, JSON.stringify(data));
+            
+            alert('✅ Data berhasil disimpan!\n\n(Catatan: Dalam implementasi nyata, data akan disimpan di database dan website akan otomatis terupdate)');
+            
+            console.log(`Saved ${category}:`, data);
+        }
+
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            // Load contact data
+            const contactData = JSON.parse(localStorage.getItem('admin_contact'));
+            if (contactData) {
+                document.getElementById('whatsapp').value = contactData.whatsapp || '';
+                document.getElementById('email').value = contactData.email || '';
+                document.getElementById('address').value = contactData.address || '';
+                document.getElementById('mapsLink').value = contactData.mapsLink || '';
+            }
+
+            // Load product data
+            const productData = JSON.parse(localStorage.getItem('admin_products'));
+            if (productData) {
+                document.getElementById('moqValue').value = productData.moq || '24';
+                document.getElementById('kaosDesc').value = productData.kaosDesc || '';
+                document.getElementById('kemejaDesc').value = productData.kemejaDesc || '';
+                document.getElementById('jaketDesc').value = productData.jaketDesc || '';
+            }
+
+            // Load hero data
+            const heroData = JSON.parse(localStorage.getItem('admin_hero'));
+            if (heroData) {
+                document.getElementById('cityName').value = heroData.cityName || '';
+                document.getElementById('heroHeadline').value = heroData.headline || '';
+                document.getElementById('heroSubheadline').value = heroData.subheadline || '';
+            }
+
+            // Load features data
+            const featuresData = JSON.parse(localStorage.getItem('admin_features'));
+            if (featuresData) {
+                document.getElementById('feature1Title').value = featuresData.feature1?.title || '';
+                document.getElementById('feature1Desc').value = featuresData.feature1?.desc || '';
+                document.getElementById('feature2Title').value = featuresData.feature2?.title || '';
+                document.getElementById('feature2Desc').value = featuresData.feature2?.desc || '';
+                document.getElementById('feature3Title').value = featuresData.feature3?.title || '';
+                document.getElementById('feature3Desc').value = featuresData.feature3?.desc || '';
+            }
+
+            // Load steps data
+            const stepsData = JSON.parse(localStorage.getItem('admin_steps'));
+            if (stepsData) {
+                document.getElementById('step1').value = stepsData.step1 || '';
+                document.getElementById('step2').value = stepsData.step2 || '';
+                document.getElementById('step3').value = stepsData.step3 || '';
+                document.getElementById('step4').value = stepsData.step4 || '';
+            }
+        });
+    </script>
+</body>
+</html>
